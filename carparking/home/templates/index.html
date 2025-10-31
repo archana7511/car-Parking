@@ -1,0 +1,104 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #000 !important;
+        color: #fff;
+    }
+
+    .parking-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 25px;
+        margin-top: 50px;
+        padding: 0 20px;
+    }
+
+    .parking-slot {
+        background: linear-gradient(145deg, #111, #1a1a1a);
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .parking-slot.available {
+        border: 2px solid #0d6efd;
+    }
+
+    .parking-slot.booked {
+        border: 2px solid #ff4d4d;
+        cursor: not-allowed;
+        opacity: 0.75;
+    }
+
+    .parking-slot:hover.available {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(13,110,253,0.6);
+    }
+
+    .slot-number {
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #fff;
+    }
+
+    .slot-status {
+        font-size: 0.95rem;
+        padding: 5px 12px;
+        border-radius: 50px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    .slot-status.available {
+        background-color: #0d6efd;
+        color: #fff;
+        box-shadow: 0 0 10px #0d6efd;
+    }
+
+    .slot-status.booked {
+        background-color: #ff4d4d;
+        color: #fff;
+        box-shadow: 0 0 10px #ff4d4d;
+    }
+
+    /* Small floating car icon */
+    .slot-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #0d6efd;
+    }
+
+    .parking-slot.booked .slot-icon {
+        color: #ff4d4d;
+    }
+</style>
+
+<div class="container text-center">
+    <div class="mb-5">
+        <h1 class="text-white">Parking Slots Dashboard</h1>
+        <p class="text-light">Click on an available slot to reserve your parking spot instantly.</p>
+    </div>
+
+    <div class="parking-container">
+        {% for slot in parking_slots %}
+        <div class="parking-slot {% if slot.is_booked %}booked{% else %}available{% endif %}" 
+             {% if not slot.is_booked %}onclick="window.location.href='{% url 'book_slot' slot.id %}'"{% endif %}>
+            <div class="slot-icon"><i class="fa fa-car"></i></div>
+            <div class="slot-number">Slot {{ slot.number }}</div>
+            <div class="slot-status {% if slot.is_booked %}booked{% else %}available{% endif %}">
+                {% if slot.is_booked %}Occupied{% else %}Available{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}

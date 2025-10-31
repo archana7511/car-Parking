@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>ParkMate Admin</title>
+  <meta content="Smart parking slot management system" name="description">
+
+  <!-- Favicons -->
+  <link href="{% static 'master/assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'master/assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="{% static 'master/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/simple-datatables/style.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link href="{% static 'master/assets/css/style.css' %}" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #000 !important;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Header */
+    header.header {
+      background-color: #111 !important;
+      border-bottom: 2px solid #0d6efd;
+    }
+
+    header.header .logo span {
+      color: #0d6efd !important;
+      font-weight: 900;
+      text-shadow: 0 0 10px #0d6efd;
+    }
+
+    header.header .nav-profile span {
+      color: #fff;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: #111 !important;
+      border-right: 2px solid #0d6efd;
+    }
+
+    .sidebar .nav-link {
+      color: #ccc;
+      transition: all 0.3s;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: #0d6efd1f;
+      color: #0d6efd;
+      text-shadow: 0 0 5px #0d6efd;
+      border-radius: 10px;
+    }
+
+    .sidebar .menu-text {
+      margin-left: 8px;
+    }
+
+    /* Main content */
+    main#main {
+      background-color: #000;
+      padding: 30px;
+      min-height: 100vh;
+    }
+
+    /* Footer */
+    footer.footer {
+      background-color: #111;
+      color: #ccc;
+      border-top: 2px solid #0d6efd;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    /* Back to top button */
+    .back-to-top {
+      background-color: #0d6efd;
+      color: #fff;
+    }
+
+    .back-to-top:hover {
+      background-color: #004aad;
+    }
+
+    /* Cards / widgets inside admin content */
+    .dashboard-card {
+      background: linear-gradient(145deg, #111, #1a1a1a);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(13,110,253,0.2);
+      color: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px #0d6efd, 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    .dashboard-card h3 {
+      color: #0d6efd;
+      text-shadow: 0 0 8px #0d6efd;
+    }
+
+    .dashboard-card p {
+      color: #ccc;
+    }
+
+    .dashboard-card a {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #0d6efd, #004aad);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 10px;
+      box-shadow: 0 0 10px #0d6efd;
+      transition: all 0.3s;
+    }
+
+    .dashboard-card a:hover {
+      box-shadow: 0 0 20px #0d6efd, 0 0 10px #004aad inset;
+      transform: translateY(-2px);
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="{% url 'index' %}" class="logo d-flex align-items-center">
+        <span class="d-none d-lg-block">PARKMATE ADMIN</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <span class="d-none d-md-block dropdown-toggle ps-2">Admin</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6>ParkMate</h6>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="{% url 'admin_logout' %}" onclick="return confirm('Are you sure you want to logout?');">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Sign Out</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+    </nav>
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{% url 'index' %}">
+          <i class="bi bi-house-door"></i>
+          <span class="menu-text">Dashboard</span>
+        </a>
+      </li>
+
+
+        <li class="nav-item">
+        <a class="nav-link collapsed" href=" {% url 'user_list' %}">
+          <i class="bi bi-basket-fill"></i>
+          <span class="menu-text">user list</span>
+        </a>
+      </li>
+
+
+
+     
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{% url 'manage_slots' %}">
+          <i class="bi bi-basket-fill"></i>
+          <span class="menu-text">Parking Slots</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{% url 'admin_view' %}">
+          <i class="bi bi-person-fill"></i>
+          <span class="menu-text">Booking History</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{% url 'admin_confirmed_bookings' %}">
+          <i class="bi bi-check-circle"></i>
+          <span class="menu-text">Manage Time Slot</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="/reply_feedback/">
+          <i class="bi bi-chat-dots"></i>
+          <span class="menu-text">Feedback</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{% url 'admin_logout' %}" onclick="return confirm('Are you sure you want to logout?');">
+          <i class="bi bi-box-arrow-right"></i>
+          <span class="menu-text">Log Out</span>
+        </a>
+      </li>
+    </ul>
+  </aside><!-- End Sidebar -->
+
+  <!-- ======= Main ======= -->
+  <main id="main" class="main">
+    {% block content %}
+    {% endblock content %}
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; 2025 ParkMate. All Rights Reserved
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'master/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'master/assets/vendor/simple-datatables/simple-datatables.js' %}"></script>
+
+  <!-- Main JS -->
+  <script src="{% static 'master/assets/js/main.js' %}"></script>
+
+</body>
+
+</html>

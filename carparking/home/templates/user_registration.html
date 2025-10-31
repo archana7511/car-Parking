@@ -1,0 +1,212 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background-color: #000 !important;
+        color: #fff;
+    }
+
+    /* Gradient header */
+    .page-header {
+        background: linear-gradient(135deg, #0d6efd, #28a745);
+        padding: 60px 0;
+        text-align: center;
+        border-bottom-left-radius: 50px;
+        border-bottom-right-radius: 50px;
+        color: #fff;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .page-header h1 {
+        font-size: 3rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .page-header p {
+        font-size: 1.2rem;
+    }
+
+    /* Registration card */
+    .registration-card {
+        background: #111;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 10px 30px rgba(13,110,253,0.4);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .registration-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(13,110,253,0.6);
+    }
+
+    .form-control {
+        background-color: #222;
+        color: #fff;
+        border: 1px solid #333;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 10px #0d6efd;
+        background-color: #222;
+        color: #fff;
+    }
+
+    .btn-register {
+        background: linear-gradient(135deg, #0d6efd, #28a745);
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        padding: 12px 25px;
+        border-radius: 50px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-register:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(13,110,253,0.5);
+    }
+
+    /* Alerts */
+    #messages-container h6 {
+        background-color: #0d6efd;
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* Login link */
+    .login-link a {
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<!-- Header -->
+<div class="page-header">
+    <h1>Join ParkMate Today</h1>
+    <p>Sign up to book your parking slots quickly and easily!</p>
+</div>
+
+<!-- Registration Form -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="registration-card">
+                
+                {% if messages %}
+                <div id="messages-container" style="transition: opacity 1s ease-out;">
+                    {% for message in messages %}
+                        <h6>{{ message }}</h6>
+                    {% endfor %}
+                </div>
+                <script>
+                    setTimeout(() => {
+                        const container = document.getElementById('messages-container');
+                        if(container){
+                            container.style.opacity = '0';
+                            setTimeout(() => container.style.display = 'none', 1000);
+                        }
+                    }, 1500);
+                </script>
+                {% endif %}
+
+                <form action="{% url 'user_action' %}" method="post" id="registrationForm" enctype="multipart/form-data" onsubmit="return validateForm()">
+                    {% csrf_token %}
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control" id="name" name="Name" placeholder="Full Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" id="username" name="username" placeholder="Username" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control" id="phone" name="phone" placeholder="Phone Number" required>
+                            <div id="phoneError" class="text-danger small mt-1"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" id="email" name="Email" placeholder="Email" required>
+                            <div id="emailError" class="text-danger small mt-1"></div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <input type="password" class="form-control" id="password1" name="password" placeholder="Password" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="password" class="form-control" id="password2" name="cpassword" placeholder="Confirm Password" required>
+                            <div id="passwordError" class="text-danger small mt-1"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <textarea class="form-control" name="Address" rows="3" placeholder="Address" required></textarea>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-register w-50">
+                            <i class="fas fa-user-plus me-2"></i> Register
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center login-link mt-3">
+                    <p>Already have an account? <a href="{% url 'user_login' %}">Login Now</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function validateForm() {
+    let isValid = true;
+
+    const phone = document.getElementById('phone').value;
+    const phoneError = document.getElementById('phoneError');
+    phoneError.textContent = '';
+    if (!/^[6789]\d{9}$/.test(phone)) {
+        phoneError.textContent = 'Phone must start with 6,7,8,9 and be 10 digits.';
+        isValid = false;
+    }
+
+    const email = document.getElementById('email').value;
+    const emailError = document.getElementById('emailError');
+    emailError.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailError.textContent = 'Invalid email address.';
+        isValid = false;
+    }
+
+    const pass1 = document.getElementById('password1').value;
+    const pass2 = document.getElementById('password2').value;
+    const passwordError = document.getElementById('passwordError');
+    passwordError.textContent = '';
+    if (pass1 !== pass2) {
+        passwordError.textContent = 'Passwords do not match.';
+        isValid = false;
+    }
+
+    return isValid;
+}
+</script>
+
+{% endblock content %}

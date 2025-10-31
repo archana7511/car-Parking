@@ -1,0 +1,20 @@
+{% extends "user/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-center text-primary mb-4">Confirm Booking</h2>
+
+        <p><strong>Slot Number:</strong> {{ slot.slot_number }}</p>
+        <p><strong>Location:</strong> {{ slot.location|default:"-" }}</p>
+        <p><strong>City:</strong> {{ slot.city|default:"-" }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success w-100">Confirm Booking</button>
+            <a href="{% url 'view_slots' %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock content %}

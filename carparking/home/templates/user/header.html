@@ -1,0 +1,255 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>car parking - Web Hosting HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">  
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'user/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'user/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'user/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'user/css/style.css' %}" rel="stylesheet">
+
+    <!-- Black & Blue Theme with White Navbar Links -->
+    <style>
+        /* General Body */
+        body {
+            background-color: #000; /* Black background */
+            color: #0d6efd; /* Blue text for other content */
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #000 !important; /* Black navbar background */
+        }
+
+        .navbar .nav-link {
+            color: #fff !important; /* White links */
+        }
+
+        .navbar .nav-link:hover, .navbar .nav-link.active {
+            color: #ccc !important; /* Lighter gray on hover */
+        }
+
+        /* Keep the logo text white */
+        .navbar-brand h1 {
+            color: #fff !important;
+        }
+
+        /* Hero Section */
+        .hero-header {
+            background-color: #111 !important; /* Dark hero */
+        }
+
+        .hero-header h1, .hero-header p, .hero-header small {
+            color: #0d6efd !important;
+        }
+
+        /* Buttons */
+        .btn, .btn-primary, .btn-secondary {
+            background-color: #0d6efd !important;
+            border-color: #0d6efd !important;
+            color: #fff !important;
+        }
+
+        .btn:hover {
+            background-color: #3399ff !important;
+            border-color: #3399ff !important;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000 !important;
+            color: #0d6efd !important;
+        }
+
+        .footer a {
+            color: #0d6efd !important;
+        }
+
+        .footer a:hover {
+            color: #3399ff !important;
+        }
+
+        .form-control {
+            background-color: #111 !important;
+            color: #fff !important;
+            border: 1px solid #0d6efd !important;
+        }
+
+        .back-to-top {
+            background-color: #0d6efd !important;
+            color: #fff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-black position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-xxl position-relative p-0">
+            <nav class="navbar navbar-expand-lg navbar-dark px-4 px-lg-5 py-3 py-lg-0">
+                <a href="" class="navbar-brand p-0">
+                    <h1 class="m-0"><i class="fa fa-server me-3"></i>car ParkMate</h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
+                        
+                     <a href="{% url 'user_home' %}" class="nav-item nav-link">Dashboard</a>
+                       
+                        
+                        <a href="{% url 'profile' %}" class="nav-item nav-link">profile</a>
+                       <a href="{% url 'view_slots' %}" class="nav-item nav-link">View Slot</a>
+                   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="statusDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        STATUS
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="statusDropdown">
+        <li><a class="dropdown-item" href="{% url 'my_bookings' %}">My Bookings</a></li>
+        <li><a class="dropdown-item" href="{% url 'user_time' %}">Parking Time Status</a></li>
+        <!-- Add more links if needed -->
+    </ul>
+</li>
+
+                        <a href="{% url 'feedback' %}" class="nav-item nav-link">feedback</a>
+                    </div>
+                    <button type="button" class="btn ms-3 btn-primary">
+                        <i class="fa fa-search"></i>
+                    </button>
+                    <a href="{% url 'user_logout' %}" class="btn py-2 px-4 ms-3 btn-primary">logout</a>
+                </div>
+            </nav>
+
+            <div class="container-xxl py-5 hero-header mb-5">
+                <div class="container my-5 py-5 px-lg-5">
+                    <div class="row g-5">
+                        <div class="col-lg-6 pt-5 text-center text-lg-start">
+                            <h1 class="display-4 animated slideInLeft">Shared parking</h1>
+                            <p class="animated slideInLeft">To provide a convenient, error-free, and time-saving solution for managing car parking, while reducing manual workload and improving customer satisfaction.</p>
+                            <h1 class="mb-4 animated slideInLeft">
+                                <small class="align-top fw-normal" style="font-size: 15px; line-height: 25px;">Starting:</small>
+                                <span>$2.49</span>
+                                <small class="align-bottom fw-normal" style="font-size: 15px; line-height: 33px;">/ Mo</small>
+                            </h1>
+                            <a href="" class="btn btn-primary py-sm-3 px-sm-5 me-3 animated slideInLeft">Get Started Now</a>
+                        </div>
+                        <div class="col-lg-6 text-center text-lg-start">
+                            <img class="img-fluid animated zoomIn" src="{% static 'user/img/park.jpg' %}" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Navbar & Hero End -->
+
+        {% block content %}
+        {% endblock content %}
+
+        <!-- Footer Start -->
+        <div class="container-fluid footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-5 px-lg-5">
+                <div class="row gy-5 gx-4 pt-5">
+                    <div class="col-12">
+                        <h5 class="fw-bold mb-4">Subscribe Our Newsletter</h5>
+                        <div class="position-relative" style="max-width: 400px;">
+                            <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Enter your email">
+                            <button type="button" class="btn py-2 px-3 position-absolute top-0 end-0 mt-2 me-2 btn-primary">Submit</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-12">
+                        <div class="row gy-5 g-4">
+                            <div class="col-md-6">
+                                <h5 class="fw-bold mb-4">About Us</h5>
+                                <a class="btn btn-link" href="#">About Us</a>
+                                <a class="btn btn-link" href="#">Contact Us</a>
+                                <a class="btn btn-link" href="#">Privacy Policy</a>
+                                <a class="btn btn-link" href="#">Terms & Condition</a>
+                                <a class="btn btn-link" href="#">Support</a>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="fw-bold mb-4">Our Services</h5>
+                                <a class="btn btn-link" href="#">Domain Register</a>
+                                <a class="btn btn-link" href="#">Shared Hosting</a>
+                                <a class="btn btn-link" href="#">VPS Hosting</a>
+                                <a class="btn btn-link" href="#">Dedicated Hosting</a>
+                                <a class="btn btn-link" href="#">Reseller Hosting</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <h5 class="fw-bold mb-4">Get In Touch</h5>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                        <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
+                        <div class="d-flex pt-2">
+                            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-youtube"></i></a>
+                            <a class="btn btn-outline-light btn-social" href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mt-lg-n5">
+                        <div class="rounded p-3" style="background-color: #111;">
+                            <input type="text" class="form-control border-0 py-2 mb-2" placeholder="Name">
+                            <input type="email" class="form-control border-0 py-2 mb-2" placeholder="Email">
+                            <textarea class="form-control border-0 mb-2" rows="2" placeholder="Message"></textarea>
+                            <button class="btn w-100 py-2 btn-primary">Send Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'user/lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'user/lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'user/lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'user/lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'user/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'user/js/main.js' %}"></script>
+</body>
+
+</html>

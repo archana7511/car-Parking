@@ -1,0 +1,43 @@
+{% extends "user/header.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">My Parking Bookings</h2>
+
+    {% if bookings %}
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Slot</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Status</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.slot.slot_number }}</td>
+                <td>{{ booking.start_time|time:"H:i" }}</td>
+                <td>{{ booking.end_time|time:"H:i" }}</td>
+                <td>{{ booking.status }}</td>
+                <td>
+                    {% if booking.time_left == -1 %}
+                        <span class="text-danger">{{ booking.message }}</span>
+                    {% elif booking.time_left == 0 %}
+                        <span class="text-success">{{ booking.message }}</span>
+                    {% else %}
+                        <span class="text-warning">{{ booking.message }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="text-center text-muted">
+        No confirmed bookings with time set yet.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
